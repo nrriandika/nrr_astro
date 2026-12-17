@@ -3,10 +3,10 @@ export const SITE = {
   handle: 'nrriandika',
   domain: 'nrriandika.com',
   title: 'nrriandika — Archive',
-  tagline: 'Geospatial DB / Data Engineer · Geodesy & Geomatics · Programmer',
+  tagline: 'Geospatial DB / Data Engineer · Data Pipeline Automation · Programmer',
   availability: 'Geospatial DB / Data Engineer',
   description:
-    'Trained in geomatics and geodesy, started out writing software, now working on spatial databases and data pipelines.',
+    'Background in Geomatics and Geodetic Engineering, started out writing software, now working on spatial databases and data pipelines.',
   role: 'Geospatial DB / Data Engineer',
   location: 'Indonesia',
   footerNote: 'Spatial data, code & curiosity',
