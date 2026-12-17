@@ -1,0 +1,291 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config';
+import { estimateReadingTime, formatYearMonth } from '../utils/format';
+
+const allWorks = (await getCollection('works')).sort(
+  (a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title),
+);
+
+const projects = allWorks.filter((w) => w.data.kind === 'project');
+const tools = allWorks.filter((w) => w.data.kind === 'tool');
+
+const writings = (await getCollection('writings', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout title={SITE.title} description={SITE.description}>
+  <!-- Masthead -->
+  <section class="mb-12">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <h1 class="font-serif text-3xl font-normal tracking-tight text-ink sm:text-[2.1rem]">
+        {SITE.name}
+      </h1>
+      <span class="inline-flex items-center gap-2 font-mono text-[11px] text-ink-secondary">
+        <span class="inline-block h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true"></span>
+        {SITE.availability}
+      </span>
+    </div>
+    <p class="mt-1.5 font-mono text-xs text-ink-muted">{SITE.tagline}</p>
+    <p class="mt-3 max-w-[54ch] text-[15px] leading-relaxed text-ink-secondary">
+      {SITE.description}
+    </p>
+  </section>
+
+  <!-- Root Archive Tree -->
+  <section aria-label="Archive index" class="font-mono text-[13px]">
+    <div class="mb-2 flex items-center justify-between text-xs text-ink-muted">
+      <span class="font-medium text-ink">index/</span>
+      <span class="text-[11px]">click folders to toggle</span>
+    </div>
+
+    <ul class="tree-list space-y-1">
+      <!-- about.md -->
+      <li class="tree-item">
+        <a
+          href="/about"
+          class="group flex items-baseline justify-between gap-4 rounded-[2px] px-2 py-1.5 transition-colors hover:bg-paper-hover"
+        >
+          <span class="flex items-baseline gap-2.5 min-w-0">
+            <span class="text-ink underline-offset-4 group-hover:underline">about.md</span>
+            <span class="truncate font-sans text-xs text-ink-muted">
+              geomatics &rarr; geodesy &rarr; programmer &rarr; geospatial db/data engineer
+            </span>
+          </span>
+          <span class="shrink-0 text-[11px] text-ink-muted">page</span>
+        </a>
+      </li>
+
+      <!-- works/ -->
+      <li class="tree-item">
+        <details class="tree-folder" open>
+          <summary
+            class="flex cursor-pointer select-none items-baseline justify-between gap-4 rounded-[2px] px-2 py-1.5 transition-colors hover:bg-paper-hover"
+          >
+            <span class="flex items-baseline gap-2">
+              <span class="folder-caret inline-block w-3 text-ink-muted"></span>
+              <span class="font-medium text-ink">works/</span>
+              <span class="text-[11px] text-ink-muted">({projects.length})</span>
+            </span>
+            <a
+              href="/works"
+              class="text-[11px] text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+            >
+              view all &rarr;
+            </a>
+          </summary>
+
+          <ul class="tree-list mt-0.5 space-y-0.5 pb-2">
+            {projects.map((work) => (
+              <li class="tree-item">
+                <a
+                  href={`/works/${work.id}`}
+                  class="group flex items-baseline justify-between gap-4 rounded-[2px] px-2 py-1.5 transition-colors hover:bg-paper-hover"
+                >
+                  <span class="flex items-baseline gap-3 min-w-0">
+                    <span class="shrink-0 text-[11px] text-ink-muted">{work.data.year}</span>
+                    <span class="truncate font-sans text-[13.5px] font-medium text-ink underline-offset-4 group-hover:underline">
+                      {work.data.title}
+                    </span>
+                    <span class="hidden truncate font-sans text-xs text-ink-muted sm:inline">
+                      &mdash; {work.data.summary}
+                    </span>
+                  </span>
+                  <span class="shrink-0 text-[11px] text-ink-muted">
+                    {work.data.category.toLowerCase()}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </li>
+
+      <!-- tools/ -->
+      <li class="tree-item">
+        <details class="tree-folder" open>
+          <summary
+            class="flex cursor-pointer select-none items-baseline justify-between gap-4 rounded-[2px] px-2 py-1.5 transition-colors hover:bg-paper-hover"
+          >
+            <span class="flex items-baseline gap-2">
+              <span class="folder-caret inline-block w-3 text-ink-muted"></span>
+              <span class="font-medium text-ink">tools/</span>
+              <span class="text-[11px] text-ink-muted">({tools.length})</span>
+            </span>
+            <a
+              href="/works#tools"
+              class="text-[11px] text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+            >
+              mini-apps &rarr;
+            </a>
+          </summary>
+
+          <ul class="tree-list mt-0.5 space-y-0.5 pb-2">
+            {tools.map((tool) => (
+              <li class="tree-item">
+                <a
+                  href={`/works/${tool.id}`}
+                  class="group flex items-baseline justify-between gap-4 rounded-[2px] px-2 py-1.5 transition-colors hover:bg-paper-hover"
+                >
+                  <span class="flex items-baseline gap-3 min-w-0">
+                    <span class="truncate font-sans text-[13.5px] font-medium text-ink underline-offset-4 group-hover:underline">
+                      {tool.data.title}
+                    </span>
+                    <span class="hidden truncate font-sans text-xs text-ink-muted sm:inline">
+                      &mdash; {tool.data.summary}
+                    </span>
+                  </span>
+                  <span class="shrink-0 text-[11px] text-ink-muted">{tool.data.status}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </li>
+
+      <!-- writings/ -->
+      <li class="tree-item">
+        <details class="tree-folder" open>
+          <summary
+            class="flex cursor-pointer select-none items-baseline justify-between gap-4 rounded-[2px] px-2 py-1.5 transition-colors hover:bg-paper-hover"
+          >
+            <span class="flex items-baseline gap-2">
+              <span class="folder-caret inline-block w-3 text-ink-muted"></span>
+              <span class="font-medium text-ink">writings/</span>
+              <span class="text-[11px] text-ink-muted">({writings.length})</span>
+            </span>
+            <a
+              href="/writings"
+              class="text-[11px] text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+            >
+              view all &rarr;
+            </a>
+          </summary>
+
+          <ul class="tree-list mt-0.5 space-y-0.5 pb-2">
+            {writings.map((post) => (
+              <li class="tree-item">
+                <a
+                  href={`/writings/${post.id}`}
+                  class="group flex items-baseline justify-between gap-4 rounded-[2px] px-2 py-1.5 transition-colors hover:bg-paper-hover"
+                >
+                  <span class="flex items-baseline gap-3 min-w-0">
+                    <span class="shrink-0 text-[11px] text-ink-muted">
+                      {formatYearMonth(post.data.date)}
+                    </span>
+                    <span class="truncate font-sans text-[13.5px] text-ink underline-offset-4 group-hover:underline">
+                      {post.data.title}
+                    </span>
+                  </span>
+                  <span class="shrink-0 text-[11px] text-ink-muted">
+                    {estimateReadingTime(post.body)}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </li>
+
+      <!-- meta/ -->
+      <li class="tree-item">
+        <details class="tree-folder">
+          <summary
+            class="flex cursor-pointer select-none items-baseline justify-between gap-4 rounded-[2px] px-2 py-1.5 transition-colors hover:bg-paper-hover"
+          >
+            <span class="flex items-baseline gap-2">
+              <span class="folder-caret inline-block w-3 text-ink-muted"></span>
+              <span class="font-medium text-ink">meta/</span>
+              <span class="text-[11px] text-ink-muted">(3)</span>
+            </span>
+          </summary>
+
+          <ul class="tree-list mt-0.5 space-y-0.5 pb-2">
+            <li class="tree-item">
+              <a
+                href="/colophon"
+                class="group flex items-baseline justify-between gap-4 rounded-[2px] px-2 py-1.5 transition-colors hover:bg-paper-hover"
+              >
+                <span class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="text-ink underline-offset-4 group-hover:underline">colophon.md</span>
+                  <span class="truncate font-sans text-xs text-ink-muted">
+                    stack, typefaces &amp; how this site is built
+                  </span>
+                </span>
+                <span class="shrink-0 text-[11px] text-ink-muted">doc</span>
+              </a>
+            </li>
+            <li class="tree-item">
+              <a
+                href="/sitemap"
+                class="group flex items-baseline justify-between gap-4 rounded-[2px] px-2 py-1.5 transition-colors hover:bg-paper-hover"
+              >
+                <span class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="text-ink underline-offset-4 group-hover:underline">sitemap</span>
+                  <span class="truncate font-sans text-xs text-ink-muted">
+                    full directory tree of every page
+                  </span>
+                </span>
+                <span class="shrink-0 text-[11px] text-ink-muted">tree</span>
+              </a>
+            </li>
+            <li class="tree-item">
+              <a
+                href="/rss.xml"
+                class="group flex items-baseline justify-between gap-4 rounded-[2px] px-2 py-1.5 transition-colors hover:bg-paper-hover"
+              >
+                <span class="flex items-baseline gap-2.5 min-w-0">
+                  <span class="text-ink underline-offset-4 group-hover:underline">rss.xml</span>
+                  <span class="truncate font-sans text-xs text-ink-muted">
+                    subscribe in any RSS reader
+                  </span>
+                </span>
+                <span class="shrink-0 text-[11px] text-ink-muted">feed</span>
+              </a>
+            </li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- links/ -->
+      <li class="tree-item">
+        <details class="tree-folder" open>
+          <summary
+            class="flex cursor-pointer select-none items-baseline justify-between gap-4 rounded-[2px] px-2 py-1.5 transition-colors hover:bg-paper-hover"
+          >
+            <span class="flex items-baseline gap-2">
+              <span class="folder-caret inline-block w-3 text-ink-muted"></span>
+              <span class="font-medium text-ink">links/</span>
+              <span class="text-[11px] text-ink-muted">({SITE.links.length})</span>
+            </span>
+          </summary>
+
+          <ul class="tree-list mt-0.5 space-y-0.5">
+            {SITE.links.map((item) => (
+              <li class="tree-item">
+                <a
+                  href={item.href}
+                  target={item.href.startsWith('http') ? '_blank' : undefined}
+                  rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  class="group flex items-baseline justify-between gap-4 rounded-[2px] px-2 py-1.5 transition-colors hover:bg-paper-hover"
+                >
+                  <span class="flex items-baseline gap-2.5 min-w-0">
+                    <span class="text-ink underline-offset-4 group-hover:underline">
+                      {item.label}
+                    </span>
+                    <span class="truncate font-sans text-xs text-ink-muted">{item.note}</span>
+                  </span>
+                  <span class="shrink-0 text-[11px] text-ink-muted">
+                    {item.href.startsWith('http') ? '↗' : '→'}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </li>
+    </ul>
+  </section>
+</BaseLayout>

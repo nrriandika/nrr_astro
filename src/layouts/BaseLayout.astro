@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import { SITE } from '../site.config';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  title?: string;
+  description?: string;
+  crumbs?: Crumb[];
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  crumbs = [],
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://nrriandika.com');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="application/rss+xml" title={SITE.title} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="bg-paper text-ink antialiased">
+    <div class="mx-auto flex min-h-dvh max-w-[680px] flex-col px-5 py-10 sm:px-8 sm:py-16">
+      <header class="mb-10 border-b border-rule pb-4">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs">
+          <div class="flex flex-wrap items-center gap-1.5 text-ink-secondary">
+            <a
+              href="/"
+              class="font-medium text-ink transition-colors hover:underline underline-offset-4"
+            >
+              ~/{SITE.handle}
+            </a>
+            {crumbs.map((crumb) => (
+              <>
+                <span class="text-ink-muted" aria-hidden="true">/</span>
+                {crumb.href ? (
+                  <a
+                    href={crumb.href}
+                    class="transition-colors hover:text-ink hover:underline underline-offset-4"
+                  >
+                    {crumb.label}
+                  </a>
+                ) : (
+                  <span class="text-ink">{crumb.label}</span>
+                )}
+              </>
+            ))}
+          </div>
+
+          <div class="flex items-center gap-4 text-ink-muted">
+            <a href="/works" class="transition-colors hover:text-ink">works</a>
+            <a href="/writings" class="transition-colors hover:text-ink">writings</a>
+            <a href="/about" class="transition-colors hover:text-ink">about</a>
+            <a href="/sitemap" class="transition-colors hover:text-ink">tree</a>
+          </div>
+        </nav>
+      </header>
+
+      <main class="flex-1">
+        <slot />
+      </main>
+
+      <footer class="mt-20 border-t border-rule pt-6 font-mono text-[11px] text-ink-muted">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <span>{SITE.name} &middot; {new Date().getFullYear()} &middot; {SITE.footerNote}</span>
+          <div class="flex items-center gap-4">
+            <a href="/colophon" class="transition-colors hover:text-ink">colophon</a>
+            <a href="/sitemap" class="transition-colors hover:text-ink">sitemap</a>
+            <a href="/rss.xml" class="transition-colors hover:text-ink">rss.xml</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

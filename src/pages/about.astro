@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config';
+---
+
+<BaseLayout
+  title={`About — ${SITE.name}`}
+  description={`About ${SITE.name}: Geospatial DB / Data Engineer with a background in geomatics, geodesy, and software development.`}
+  crumbs={[{ label: 'about.md' }]}
+>
+  <article class="space-y-10">
+    <header class="border-b border-rule pb-6">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h1 class="font-serif text-3xl font-normal tracking-tight text-ink">
+          Hello, I'm {SITE.name}
+        </h1>
+        <span class="font-mono text-[11px] text-ink-muted">EPSG:4326 &middot; ID</span>
+      </div>
+      <p class="mt-2 font-mono text-xs text-ink-muted">{SITE.tagline}</p>
+    </header>
+
+    <section class="prose prose-archive max-w-[62ch] text-[15px] leading-[1.8]">
+      <p>
+        I studied <strong>geomatics</strong> and then <strong>geodesy</strong>, though my first job
+        out of school wasn't in GIS at all. I started out working as a <strong>programmer</strong>,
+        building web apps, backend APIs, database schemas, and small automation scripts.
+      </p>
+      <p>
+        Eventually I came back to geospatial work. Today I work as a{' '}
+        <strong>Geospatial Database / Data Engineer</strong>, where having a programming background
+        helps a lot: most spatial problems turn out to be data modeling, SQL, and pipeline problems
+        underneath.
+      </p>
+      <p>
+        Outside of work, I spend a fair bit of time playing RPGs and digging around for new music.
+      </p>
+    </section>
+
+    <section class="border-t border-rule pt-6 font-mono text-xs">
+      <h2 class="font-medium uppercase tracking-wider text-ink-muted">path/</h2>
+      <ul class="tree-list mt-3 space-y-2.5 text-ink-secondary">
+        <li class="tree-item pl-2">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <span class="font-medium text-ink">Geospatial DB / Data Engineer</span>
+            <span class="text-[11px] text-ink-muted">now</span>
+          </div>
+          <p class="mt-0.5 font-sans text-xs leading-relaxed text-ink-muted">
+            Back in GIS. Spatial database design, geodata integration, data quality, and automated
+            pipelines.
+          </p>
+        </li>
+        <li class="tree-item pl-2">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <span class="text-ink">Software Developer / Programmer</span>
+            <span class="text-[11px] text-ink-muted">early career</span>
+          </div>
+          <p class="mt-0.5 font-sans text-xs leading-relaxed text-ink-muted">
+            Built web applications, REST APIs, plantation IoT dashboards, and automated alert
+            services.
+          </p>
+        </li>
+        <li class="tree-item pl-2">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <span class="text-ink">Geodesy &larr; Geomatics</span>
+            <span class="text-[11px] text-ink-muted">education</span>
+          </div>
+          <p class="mt-0.5 font-sans text-xs leading-relaxed text-ink-muted">
+            Surveying, coordinate reference systems, geodetic fundamentals, and GIS.
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="border-t border-rule pt-6 font-mono text-xs">
+      <h2 class="font-medium uppercase tracking-wider text-ink-muted">tools-of-trade/</h2>
+      <ul class="tree-list mt-3 space-y-1.5 text-ink-secondary">
+        <li class="tree-item pl-2">
+          <span class="text-ink">spatial &amp; db</span> &mdash; Spatial Databases, GIS,
+          PostgreSQL / PostGIS, SQL Server, Spatial ETL &amp; Data Modeling
+        </li>
+        <li class="tree-item pl-2">
+          <span class="text-ink">code</span> &mdash; Python, SQL, C# (ASP.NET), PHP (Laravel),
+          JavaScript, REST APIs &amp; Automation
+        </li>
+        <li class="tree-item pl-2">
+          <span class="text-ink">side-projects</span> &mdash; Astro, HTML5 Canvas &amp; Public Web
+          APIs
+        </li>
+      </ul>
+    </section>
+
+    <section id="off-hours" class="border-t border-rule pt-6 font-mono text-xs">
+      <h2 class="font-medium uppercase tracking-wider text-ink-muted">
+        off-hours/ <span class="font-normal lowercase">(games &amp; music)</span>
+      </h2>
+      <ul class="tree-list mt-3 space-y-2 text-ink-secondary">
+        <li class="tree-item pl-2">
+          <div class="text-ink">
+            Genshin Impact <span class="text-ink-muted">[Active &middot; Co-op]</span>
+          </div>
+          <div class="mt-0.5 font-sans text-xs text-ink-muted">
+            IGN: <span class="font-mono text-ink">Erza</span> &middot; UID:{' '}
+            <span class="font-mono text-ink">809444086</span> &middot; Asia &middot; AR 60
+          </div>
+        </li>
+        <li class="tree-item pl-2">
+          <div class="text-ink">
+            Hogwarts Legacy <span class="text-ink-muted">[PC / Steam]</span>
+          </div>
+          <div class="mt-0.5 font-sans text-xs text-ink-muted">
+            Ravenclaw &middot; Level 40 &middot;{' '}
+            <a
+              href="https://steamcommunity.com/profiles/76561198363945937/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-mono text-ink underline decoration-rule-strong underline-offset-4 hover:decoration-ink"
+            >
+              Steam Profile &nearr;
+            </a>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </article>
+</BaseLayout>

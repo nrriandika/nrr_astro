@@ -1,0 +1,118 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../site.config';
+
+const allWorks = (await getCollection('works')).sort(
+  (a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title),
+);
+
+const projects = allWorks.filter((w) => w.data.kind === 'project');
+const tools = allWorks.filter((w) => w.data.kind === 'tool');
+---
+
+<BaseLayout
+  title={`Works — ${SITE.name}`}
+  description="Spatial systems, backend tools, and small web experiments I've worked on."
+  crumbs={[{ label: 'works' }]}
+>
+  <header class="mb-10">
+    <h1 class="font-serif text-3xl font-normal tracking-tight text-ink">Works &amp; Tools</h1>
+    <p class="mt-2 text-sm text-ink-secondary">
+      Territorial boundary systems, field IoT dashboards, alert APIs, and small side tools.
+    </p>
+  </header>
+
+  <div class="space-y-12 font-mono text-[13px]">
+    <!-- Projects -->
+    <section>
+      <div class="mb-2 flex items-center justify-between border-b border-rule pb-1.5 text-xs">
+        <span class="font-medium text-ink">01 / spatial, data &amp; backend systems</span>
+        <span class="text-[11px] text-ink-muted">{projects.length} items</span>
+      </div>
+
+      <ul class="tree-list space-y-1.5">
+        {projects.map((work) => (
+          <li class="tree-item">
+            <a
+              href={`/works/${work.id}`}
+              class="group block rounded-[2px] px-2.5 py-2 transition-colors hover:bg-paper-hover"
+            >
+              <div class="flex items-baseline justify-between gap-4">
+                <span class="flex items-baseline gap-2.5">
+                  <span class="text-xs text-ink-muted">{work.data.year}</span>
+                  <span class="font-sans text-[14.5px] font-medium text-ink underline-offset-4 group-hover:underline">
+                    {work.data.title}
+                  </span>
+                </span>
+                <span class="shrink-0 text-[11px] text-ink-muted">
+                  {work.data.category} &middot; {work.data.status}
+                </span>
+              </div>
+              <p class="mt-1 font-sans text-[13px] leading-relaxed text-ink-secondary">
+                {work.data.summary}
+              </p>
+              {work.data.stack.length > 0 && (
+                <div class="mt-1.5 flex flex-wrap gap-2 text-[11px] text-ink-muted">
+                  {work.data.stack.map((tech) => (
+                    <span>[{tech}]</span>
+                  ))}
+                </div>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Tools & Mini-Apps -->
+    {tools.length > 0 && (
+      <section id="tools">
+        <div class="mb-2 flex items-center justify-between border-b border-rule pb-1.5 text-xs">
+          <span class="font-medium text-ink">02 / tools &amp; mini-apps</span>
+          <span class="text-[11px] text-ink-muted">{tools.length} items</span>
+        </div>
+
+        <ul class="tree-list space-y-1.5">
+          {tools.map((tool) => (
+            <li class="tree-item">
+              <div class="rounded-[2px] px-2.5 py-2 transition-colors hover:bg-paper-hover">
+                <div class="flex items-baseline justify-between gap-4">
+                  <a
+                    href={`/works/${tool.id}`}
+                    class="font-sans text-[14.5px] font-medium text-ink underline-offset-4 hover:underline"
+                  >
+                    {tool.data.title}
+                  </a>
+                  <div class="flex shrink-0 items-center gap-3 text-[11px] text-ink-muted">
+                    <span>{tool.data.status}</span>
+                    {tool.data.url && (
+                      <a
+                        href={tool.data.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-ink underline decoration-rule-strong underline-offset-4 hover:decoration-ink"
+                      >
+                        open &nearr;
+                      </a>
+                    )}
+                  </div>
+                </div>
+                <p class="mt-1 font-sans text-[13px] leading-relaxed text-ink-secondary">
+                  {tool.data.summary}
+                </p>
+                {tool.data.stack.length > 0 && (
+                  <div class="mt-1.5 flex flex-wrap gap-2 text-[11px] text-ink-muted">
+                    {tool.data.stack.map((tech) => (
+                      <span>[{tech}]</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</BaseLayout>

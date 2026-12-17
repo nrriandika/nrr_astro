@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --color-paper: #FAF9F6;
+  --color-paper-hover: #F2F0EB;
+  --color-ink: #141413;
+  --color-ink-secondary: #575652;
+  --color-ink-muted: #8E8C84;
+  --color-rule: #E3E0D7;
+  --color-rule-strong: #C9C5B9;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    min-height: 100dvh;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+
+/* Archival tree connectors */
+.tree-list {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.tree-list::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0.85rem;
+  left: 0.35rem;
+  width: 1px;
+  background-color: var(--color-rule-strong);
+}
+
+.tree-item {
+  position: relative;
+}
+
+.tree-item::before {
+  content: "";
+  position: absolute;
+  top: 0.9rem;
+  left: -0.9rem;
+  width: 0.75rem;
+  height: 1px;
+  background-color: var(--color-rule-strong);
+}
+
+/* Hide default disclosure triangle on details/summary */
+details.tree-folder > summary {
+  list-style: none;
+}
+
+details.tree-folder > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.tree-folder > summary .folder-caret::before {
+  content: "+";
+}
+
+details.tree-folder[open] > summary .folder-caret::before {
+  content: "−";
+}
+
+/* Editorial monochrome prose overrides */
+.prose-archive {
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-lead: var(--color-ink-secondary);
+  --tw-prose-links: var(--color-ink);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-counters: var(--color-ink-muted);
+  --tw-prose-bullets: var(--color-rule-strong);
+  --tw-prose-hr: var(--color-rule);
+  --tw-prose-quotes: var(--color-ink-secondary);
+  --tw-prose-quote-borders: var(--color-rule-strong);
+  --tw-prose-captions: var(--color-ink-muted);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-pre-code: var(--color-ink);
+  --tw-prose-pre-bg: #F2F0EB;
+  --tw-prose-th-borders: var(--color-rule-strong);
+  --tw-prose-td-borders: var(--color-rule);
+}
+
+.prose-archive a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-rule-strong);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms ease;
+}
+
+.prose-archive a:hover {
+  text-decoration-color: var(--color-ink);
+}
+
+.prose-archive pre {
+  border: 1px solid var(--color-rule);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+}
+
+.prose-archive :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background-color: var(--color-paper-hover);
+  padding: 0.12rem 0.35rem;
+  border-radius: 2px;
+  border: 1px solid var(--color-rule);
+}
+
+.prose-archive :not(pre) > code::before,
+.prose-archive :not(pre) > code::after {
+  content: none;
+}

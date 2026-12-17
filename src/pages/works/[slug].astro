@@ -1,0 +1,97 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../site.config';
+
+export async function getStaticPaths() {
+  const works = await getCollection('works');
+  return works.map((work) => ({
+    params: { slug: work.id },
+    props: { work },
+  }));
+}
+
+const { work } = Astro.props;
+const { Content } = await render(work);
+---
+
+<BaseLayout
+  title={`${work.data.title} — ${SITE.name}`}
+  description={work.data.summary}
+  crumbs={[
+    { label: work.data.kind === 'tool' ? 'tools' : 'works', href: '/works' },
+    { label: work.id },
+  ]}
+>
+  <article>
+    <header class="mb-8 border-b border-rule pb-6">
+      <h1 class="font-serif text-3xl font-normal tracking-tight text-ink">
+        {work.data.title}
+      </h1>
+      <p class="mt-2.5 text-[15px] leading-relaxed text-ink-secondary">
+        {work.data.summary}
+      </p>
+
+      <dl class="mt-6 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-rule pt-4 font-mono text-xs sm:grid-cols-4">
+        <div>
+          <dt class="text-[10px] uppercase tracking-wider text-ink-muted">Year</dt>
+          <dd class="mt-0.5 text-ink">{work.data.year}</dd>
+        </div>
+        <div>
+          <dt class="text-[10px] uppercase tracking-wider text-ink-muted">Type</dt>
+          <dd class="mt-0.5 text-ink">{work.data.category}</dd>
+        </div>
+        <div>
+          <dt class="text-[10px] uppercase tracking-wider text-ink-muted">Status</dt>
+          <dd class="mt-0.5 text-ink">{work.data.status}</dd>
+        </div>
+        <div>
+          <dt class="text-[10px] uppercase tracking-wider text-ink-muted">Access</dt>
+          <dd class="mt-0.5 flex gap-3 text-ink">
+            {work.data.url && (
+              <a
+                href={work.data.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline decoration-rule-strong underline-offset-4 hover:decoration-ink"
+              >
+                open &nearr;
+              </a>
+            )}
+            {work.data.repo && (
+              <a
+                href={work.data.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline decoration-rule-strong underline-offset-4 hover:decoration-ink"
+              >
+                repo &nearr;
+              </a>
+            )}
+            {!work.data.url && !work.data.repo && (
+              <span class="text-ink-muted">private / internal</span>
+            )}
+          </dd>
+        </div>
+      </dl>
+
+      {work.data.stack.length > 0 && (
+        <div class="mt-4 flex flex-wrap gap-2 font-mono text-[11px] text-ink-muted">
+          {work.data.stack.map((tech) => (
+            <span class="border border-rule px-1.5 py-0.5">{tech}</span>
+          ))}
+        </div>
+      )}
+    </header>
+
+    <div class="prose prose-archive max-w-[64ch] text-[15px] leading-[1.75]">
+      <Content />
+    </div>
+
+    <div class="mt-12 border-t border-rule pt-6 font-mono text-xs">
+      <a href="/works" class="text-ink-secondary transition-colors hover:text-ink">
+        &larr; back to works/
+      </a>
+    </div>
+  </article>
+</BaseLayout>

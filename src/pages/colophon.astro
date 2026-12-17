@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config';
+---
+
+<BaseLayout
+  title={`Colophon — ${SITE.name}`}
+  description="How this site is built: stack, fonts, and setup."
+  crumbs={[{ label: 'colophon.md' }]}
+>
+  <article class="space-y-8">
+    <header class="border-b border-rule pb-6">
+      <h1 class="font-serif text-3xl font-normal tracking-tight text-ink">Colophon</h1>
+      <p class="mt-2 text-sm text-ink-secondary">
+        A quick note on the tools and typefaces behind this site.
+      </p>
+    </header>
+
+    <dl class="divide-y divide-rule border-y border-rule text-sm">
+      <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3 sm:gap-4">
+        <dt class="font-mono text-xs text-ink-muted">Framework</dt>
+        <dd class="text-ink sm:col-span-2">Astro (static HTML, zero client-side JS)</dd>
+      </div>
+      <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3 sm:gap-4">
+        <dt class="font-mono text-xs text-ink-muted">Styling</dt>
+        <dd class="text-ink sm:col-span-2">Tailwind CSS v4 &amp; @tailwindcss/typography</dd>
+      </div>
+      <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3 sm:gap-4">
+        <dt class="font-mono text-xs text-ink-muted">Typography</dt>
+        <dd class="text-ink sm:col-span-2">Newsreader (serif), Inter (sans), IBM Plex Mono (mono)</dd>
+      </div>
+      <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3 sm:gap-4">
+        <dt class="font-mono text-xs text-ink-muted">Palette</dt>
+        <dd class="text-ink sm:col-span-2">Warm paper (#FAF9F6) &amp; ink (#141413)</dd>
+      </div>
+      <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3 sm:gap-4">
+        <dt class="font-mono text-xs text-ink-muted">Hosting</dt>
+        <dd class="text-ink sm:col-span-2">Vercel</dd>
+      </div>
+      <div class="grid grid-cols-1 gap-1 py-3.5 sm:grid-cols-3 sm:gap-4">
+        <dt class="font-mono text-xs text-ink-muted">Feeds</dt>
+        <dd class="text-ink sm:col-span-2">
+          <a href="/rss.xml" class="underline decoration-rule-strong underline-offset-4 hover:decoration-ink">
+            RSS 2.0
+          </a>{' '}
+          &amp;{' '}
+          <a
+            href="/sitemap-index.xml"
+            class="underline decoration-rule-strong underline-offset-4 hover:decoration-ink"
+          >
+            XML Sitemap
+          </a>
+        </dd>
+      </div>
+    </dl>
+  </article>
+</BaseLayout>

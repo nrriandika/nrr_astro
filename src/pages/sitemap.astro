@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../site.config';
+import { formatShortDate } from '../utils/format';
+
+const works = (await getCollection('works')).sort(
+  (a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title),
+);
+
+const writings = (await getCollection('writings', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+
+<BaseLayout
+  title={`Sitemap — ${SITE.name}`}
+  description="Full directory listing of every public page on this site."
+  crumbs={[{ label: 'sitemap' }]}
+>
+  <header class="mb-10">
+    <div class="flex items-baseline justify-between gap-4">
+      <h1 class="font-serif text-3xl font-normal tracking-tight text-ink">Sitemap</h1>
+      <a
+        href="/sitemap-index.xml"
+        class="font-mono text-xs text-ink-muted underline-offset-4 hover:text-ink hover:underline"
+      >
+        sitemap-index.xml &nearr;
+      </a>
+    </div>
+    <p class="mt-2 text-sm text-ink-secondary">
+      Every public route on this site, laid out as a directory tree.
+    </p>
+  </header>
+
+  <section class="font-mono text-[13px]">
+    <div class="mb-2 text-xs font-medium text-ink">/{SITE.domain}</div>
+
+    <ul class="tree-list space-y-1">
+      <li class="tree-item">
+        <a href="/" class="block rounded-[2px] px-2 py-1 hover:bg-paper-hover">
+          / <span class="text-xs text-ink-muted">&mdash; home / archive tree</span>
+        </a>
+      </li>
+      <li class="tree-item">
+        <a href="/about" class="block rounded-[2px] px-2 py-1 hover:bg-paper-hover">
+          /about <span class="text-xs text-ink-muted">&mdash; background &amp; stack</span>
+        </a>
+      </li>
+      <li class="tree-item">
+        <a href="/works" class="block rounded-[2px] px-2 py-1 font-medium hover:bg-paper-hover">
+          /works <span class="text-xs font-normal text-ink-muted">({works.length})</span>
+        </a>
+        <ul class="tree-list mt-0.5 space-y-0.5 pb-1.5">
+          {works.map((work) => (
+            <li class="tree-item">
+              <a
+                href={`/works/${work.id}`}
+                class="flex items-baseline justify-between gap-4 rounded-[2px] px-2 py-1 hover:bg-paper-hover"
+              >
+                <span class="truncate">/works/{work.id}</span>
+                <span class="shrink-0 text-[11px] text-ink-muted">{work.data.year}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </li>
+      <li class="tree-item">
+        <a href="/writings" class="block rounded-[2px] px-2 py-1 font-medium hover:bg-paper-hover">
+          /writings <span class="text-xs font-normal text-ink-muted">({writings.length})</span>
+        </a>
+        <ul class="tree-list mt-0.5 space-y-0.5 pb-1.5">
+          {writings.map((post) => (
+            <li class="tree-item">
+              <a
+                href={`/writings/${post.id}`}
+                class="flex items-baseline justify-between gap-4 rounded-[2px] px-2 py-1 hover:bg-paper-hover"
+              >
+                <span class="truncate">/writings/{post.id}</span>
+                <span class="shrink-0 text-[11px] text-ink-muted">
+                  {formatShortDate(post.data.date)}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </li>
+      <li class="tree-item">
+        <a href="/colophon" class="block rounded-[2px] px-2 py-1 hover:bg-paper-hover">
+          /colophon <span class="text-xs text-ink-muted">&mdash; build notes</span>
+        </a>
+      </li>
+      <li class="tree-item">
+        <a href="/sitemap" class="block rounded-[2px] px-2 py-1 hover:bg-paper-hover">
+          /sitemap <span class="text-xs text-ink-muted">&mdash; this page</span>
+        </a>
+      </li>
+      <li class="tree-item">
+        <a href="/rss.xml" class="block rounded-[2px] px-2 py-1 hover:bg-paper-hover">
+          /rss.xml <span class="text-xs text-ink-muted">&mdash; RSS feed</span>
+        </a>
+      </li>
+      <li class="tree-item">
+        <a href="/sitemap-index.xml" class="block rounded-[2px] px-2 py-1 hover:bg-paper-hover">
+          /sitemap-index.xml <span class="text-xs text-ink-muted">&mdash; XML sitemap</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+</BaseLayout>
